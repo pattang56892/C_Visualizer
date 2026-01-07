@@ -1,0 +1,59 @@
+.code-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.code-display {
+  display: flex;
+  flex: 1;
+  overflow: auto;
+}
+
+.line-numbers {
+  background: #252526;
+  color: #858585;
+  padding: 12px 8px;
+  text-align: right;
+  user-select: none;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  min-width: 50px;
+  border-right: 2px solid #333;
+}
+
+.line-number {
+  height: 21px;
+}
+
+.line-number.active-line {
+  background: #264f78;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 0 4px;
+  margin: 0 -4px;
+}
+
+.code-textarea {
+  flex: 1;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border: none;
+  outline: none;
+  padding: 12px;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: none;
+  overflow-y: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.code-textarea::placeholder {
+  color: #6a6a6a;
+}

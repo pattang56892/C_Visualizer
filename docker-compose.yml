@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cpp-visualizer-db
+    environment:
+      - POSTGRES_DB=cpp_visualizer
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d
+    networks:
+      - cpp-visualizer-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cpp-visualizer-backend
+    ports:
+      - "53577:53577"
+    environment:
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/cpp_visualizer
+      - CLING_PATH=/cling/bin/cling
+      - GDB_PATH=/usr/bin/gdb
+      - EXECUTION_TIMEOUT=10
+    volumes:
+      - ./backend/app:/app/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - cpp-visualizer-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cpp-visualizer-frontend
+    ports:
+      - "5177:5177"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - cpp-visualizer-network
+    restart: unless-stopped
+
+networks:
+  cpp-visualizer-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

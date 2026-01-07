@@ -1,0 +1,96 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #252526;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #0e639c;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #1177bb;
+}
+
+.btn-secondary {
+  background: #3e3e42;
+  color: #d4d4d4;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #505056;
+}
+
+.btn-warning {
+  background: #f48771;
+  color: white;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background: #f89b87;
+}
+
+.step-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+}
+
+.step-indicator {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 6px 16px;
+  background: #1e1e1e;
+  border-radius: 4px;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+.step-current {
+  color: #4ec9b0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.step-separator {
+  color: #858585;
+  font-size: 14px;
+}
+
+.step-total {
+  color: #d4d4d4;
+  font-size: 14px;
+  font-weight: 500;
+}
